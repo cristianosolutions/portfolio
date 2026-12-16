@@ -15,7 +15,7 @@ README.md: apresentação do projeto e prévia para o GitHub.
 
 IMAGENS E CURRÍCULO
 assets/compartilhamento.jpg é a imagem social Open Graph/Twitter (1200 x 630).
-assets/caparepositorio.webp é a prévia usada no README do GitHub.
+assets/caparepositorio.png é a prévia usada no README do GitHub.
 O currículo usado pelo botão do site é assets/cristiano-magno.pdf.
 Ao substituir esses arquivos, mantenha os caminhos atualizados no HTML.
 

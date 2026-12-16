@@ -653,6 +653,7 @@ h3 {
 .nav-actions { position: absolute; right: 0; top: 20px; display: flex; align-items: center; gap: 8px; }
 .language-switcher { display: flex; gap: 2px; }
 .language-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; width: 34px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 22px; color: var(--text); background: transparent; font-size: 1.15rem; transition: background-color .2s, border-color .2s; }
+.language-flag { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px var(--border); }
 .language-button[aria-pressed="true"] { border-color: var(--border); background: var(--surface); }
 .language-button:hover,
 .language-button:focus-visible { border-color: var(--accent); background: #ff8c0015; }
