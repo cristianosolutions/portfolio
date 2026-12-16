@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://cristianomagno.vercel.app/">
-    <img src="assets/caparepositorio.webp" alt="Prévia do portfólio de Cristiano Magno" width="100%">
+    <img src="assets/caparepositorio" alt="Prévia do portfólio de Cristiano Magno" width="100%">
   </a>
 </p>
 
