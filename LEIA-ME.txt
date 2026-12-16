@@ -1,92 +1,40 @@
 PORTFÓLIO DE CRISTIANO MAGNO
 ==========================
 
-Site estático, sem etapa de compilação. Vercel Analytics instalado; integração HTML em analytics.js.
-Endereço: https://cristianomagno.vercel.app/
+Site estático feito com HTML, CSS e JavaScript, sem etapa de compilação.
+Endereço publicado: https://cristianomagno.vercel.app/
 
-ARQUIVOS
-index.html: apresentação, formação, projetos, trajetória, contato e rodapé.
-style.css: tema laranja, componentes e regras responsivas consolidadas.
-script.js: menu, destaque da seção, navegação com URL fixa e contato.
-assets/: imagens, ícone, imagem de compartilhamento e currículo PDF.
+ARQUIVOS PRINCIPAIS
+index.html: conteúdo, metadados, acessibilidade e dados estruturados.
+style.css: temas, componentes e layout responsivo.
+script.js: navegação, formulário de contato e download do currículo.
+theme.js: preferência de tema claro/escuro.
+analytics.js: integração do Vercel Web Analytics.
+README.md: apresentação do projeto e prévia para o GitHub.
 
-IMAGENS
-A página usa WebP com srcset: foto em 400/800 px e projetos em 640/1200 px.
-A pasta assets contém somente as versões utilizadas pelo site; mantenha os originais fora do projeto.
-Ao trocar uma imagem, gere as duas versões e ajuste src/srcset no HTML.
-As capturas dos projetos podem ser abertas em tamanho maior por clique.
-A imagem de compartilhamento é assets/compartilhamento.jpg (1200 x 630).
-As ferramentas de otimização e testes foram executadas na pasta temporária;
-não são dependências do site e não precisam ser publicadas.
-
-CONTEÚDO
-A formação e a trajetória seguem o currículo fornecido.
-Os três projetos têm problema, solução, tecnologias e link do GitHub.
-Inclua demonstrações apenas quando houver um endereço funcional confirmado.
-Detalhes da contribuição pessoal devem refletir seu trabalho real no projeto.
-Não publique métricas ou resultados que não tenham sido medidos.
-
-CURRÍCULO
-Arquivo: assets/cristiano-magno.pdf.
-Para atualizar, substitua o PDF e revise a data apresentada no HTML.
-Se mudar o nome, atualize href/download no HTML e RESUME_URL no script.js.
+IMAGENS E CURRÍCULO
+assets/compartilhamento.jpg é a imagem social Open Graph/Twitter (1200 x 630).
+assets/caparepositorio.webp é a prévia usada no README do GitHub.
+O currículo usado pelo botão do site é assets/cristiano-magno.pdf.
+Ao substituir esses arquivos, mantenha os caminhos atualizados no HTML.
 
 CONTATO
-CONTACT_EMAIL no script.js define o destinatário.
-O formulário valida os campos e solicita a abertura do aplicativo de e-mail.
-O visitante precisa confirmar o envio; não há envio por servidor ou Netlify Forms.
-O endereço direto permanece disponível, inclusive sem JavaScript.
-Uma mensagem de confirmação indica apenas a solicitação de abertura do aplicativo.
-
-ACESSIBILIDADE E RESPONSIVIDADE
-Layouts: 3 colunas em desktop, 2 em tablet e 1 em celular.
-Há navegação por teclado, foco visível, link de pular conteúdo, rótulos
-para campos e ícones, e respeito à preferência por movimento reduzido.
-Sem JavaScript, âncoras e links diretos de contato/currículo continuam disponíveis.
-Validação local: Edge em 320, 390, 640, 768, 1024 e 1440 px, paisagem,
-zoom de 200%, menu móvel, URL fixa, imagens, PDF e formulário.
-Auditoria automática axe: sem violações nos critérios WCAG A/AA testados.
-Testes automáticos não substituem a conferência em aparelhos reais.
-O recebimento da mensagem depende do envio no aplicativo do visitante.
-
-COMPARTILHAMENTO
-Título, descrição, canonical e metadados Open Graph/Twitter configurados.
-Se mudar o domínio, atualize as URLs absolutas no head do index.html.
-Redes sociais podem guardar a imagem antiga em cache após uma atualização.
+CONTACT_EMAIL em script.js define o destinatário do formulário.
+O formulário abre o aplicativo de e-mail do visitante; o envio precisa ser
+confirmado por ele. O endereço direto de e-mail também está disponível.
 
 PUBLICAÇÃO
-No terminal da pasta do portfólio:
-git add index.html style.css script.js theme.js assets LEIA-ME.txt RELATORIO-QA.md
-git commit -m "Melhora conteúdo, desempenho e acessibilidade"
-git push
+A branch main é publicada automaticamente pela Vercel quando a integração
+do repositório está ativa. Para enviar mudanças:
 
-A Vercel publica automaticamente após o push se a integração com a branch
-main estiver ativa. Confira o resultado em Deployments e teste o endereço público.
-AJUSTES DA REVISÃO (OUTUBRO/2026)
-=================================
-- Navegação mantém a URL fixa; links recebidos com #seção abrem o destino e removem o fragmento.
-- Menu móvel pode ser fechado clicando fora, pressionando Escape ou escolhendo uma seção.
-- Tema inicial escuro; a escolha explícita do visitante é preservada para as próximas visitas.
-- Melhor alinhamento entre o botão do menu e o seletor de tema no celular.
-- O currículo PDF deve ser mantido em assets/cristiano-magno.pdf; validar este arquivo no deploy.
-- O formulário continua usando mailto: não existe envio automático pelo site.
-- Não publicar o diretório .git num pacote enviado manualmente à Netlify.
+  git add -A
+  git commit -m "Descreva a atualização"
+  git push origin main
 
-CHECKLIST DE PUBLICAÇÃO
-======================
-1. Confirmar existência de todos os arquivos em assets/.
-2. Executar testes de navegação, alternância de tema, menu móvel e formulário.
-3. Conferir links diretos /#projetos e /#contato e botão de currículo.
-4. Validar a página em celular e com zoom de 200%.
-5. Verificar SEO, Open Graph e cache depois do deploy.
+Após o deploy, confira a página, o currículo, a imagem social e os links.
+O Web Analytics deve ser habilitado no painel da Vercel para registrar visitas.
 
-MELHORIAS DE OUTUBRO DE 2026
-- Seção de experiência e contexto técnico dos projetos adicionados.
-- Cabeçalho com Início, Sobre, Projetos e Vamos conversar.
-- Confira os testes e limitações no arquivo RELATORIO-QA.md.
-
-VERCEL ANALYTICS
-analytics.js carrega a integração HTML somente em endereços .vercel.app.
-Habilite Web Analytics no painel da Vercel e publique novamente.
-A confirmação da coleta deve ser feita no painel após visitar o site publicado.
-node_modules/ e .vercel/ ficam fora do Git; package.json e package-lock.json podem ser versionados.
+ACESSIBILIDADE E RESPONSIVIDADE
+A página inclui navegação por teclado, link para pular ao conteúdo, foco
+visível, textos alternativos, layout responsivo e respeito a movimento reduzido.
+O formulário usa mailto e depende do aplicativo de e-mail do visitante.
