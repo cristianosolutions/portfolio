@@ -1,37 +1,28 @@
-# Revisão do portfólio — 21/10/2026
+# Revisão do portfólio — 15/12/2026
 
-## Resultado atual
-Não foram encontrados problemas funcionais nos testes locais da versão atual. Nenhuma alteração adicional no código foi necessária nesta revisão. As mudanças de script.js e style.css já estavam presentes antes da revisão.
+## Verificações após a publicação
 
-## Verificações concluídas no Microsoft Edge
-- Onze larguras (225, 320, 360, 390, 430, 640, 641, 768, 844, 1024 e 1440 px) em cada tema: 22 combinações sem rolagem horizontal ou sobreposição do seletor de tema com a navegação.
-- Auditoria axe WCAG 2/2.1 A/AA nos dois temas: nenhuma violação encontrada nos critérios automatizados.
-- Tema escuro inicial mesmo com sistema em modo claro; escolha do tema claro preservada após recarregar.
-- Cabeçalho com exatamente Início, Sobre, Projetos e Vamos conversar.
-- Menu por ícone: abrir, selecionar seção, fechar com Escape e ao tocar fora, com retorno do foco por Escape.
-- URL fixa nos cliques, destaque do menu e preservação dos parâmetros de consulta.
-- Links recebidos com #contato chegam à seção e o fragmento é removido após carregar.
-- Navegação por teclado, link de pular conteúdo, zoom CSS de 200% e preferência por movimento reduzido.
-- IDs únicos, destinos das âncoras existentes, imagens carregadas, arquivos locais acessíveis sem HTTP 4xx/5xx e sem erros JavaScript.
-- Assets sem imagens não utilizadas; currículo com assinatura PDF válida.
-- Formulário rejeita e-mail inválido e prepara a solicitação de abertura do aplicativo para dados válidos; conteúdo dos campos permanece preservado.
-- Sem JavaScript: navegação, e-mail direto e currículo continuam acessíveis.
-- Contato sem título extra; formulário e rodapé enquadrados juntos em 1440x900 e 1920x920.
-- No celular, o rodapé apresenta copyright, link Voltar ao início e redes sociais nessa ordem.
-- Animação de fogos removida; nenhum canvas presente.
-- Sintaxe de script.js e theme.js e git diff --check aprovados.
-- Conferência da captura completa de desktop.
+- Página inicial publicada: HTTP 200.
+- Imagem Open Graph/Twitter `assets/compartilhamento.jpg`: HTTP 200; arquivo 1200 x 630.
+- Currículo `assets/cristiano-magno.pdf`: HTTP 200.
+- HTML publicado contém o título acessível da seção de contato e os metadados que apontam para a imagem social.
+- Sitemap, robots.txt e links dos três repositórios de projetos responderam com HTTP 200 na revisão.
+- O site é estático e não mantém dependências npm sem uso.
 
-## Limitações
-- Revisão local; não comprova que as últimas alterações já estejam publicadas na Netlify.
-- Safari, Firefox, leitores de tela e aparelhos físicos não foram testados nesta execução.
-- Auditoria automatizada não equivale à conformidade integral de acessibilidade.
-- O formulário usa mailto. Nenhuma mensagem foi enviada; abertura real do aplicativo e recebimento dependem do dispositivo do visitante.
-- O selo injetado pela Netlify não existe na prévia local. Sua posição deve ser conferida no site publicado.
-- Destinos externos das redes e repositórios não foram auditados nesta execução.
-- Lighthouse e desempenho em rede real não foram medidos.
-## Revalidação em 22/10/2026
-- Testes repetidos na versão com analytics.js: 22 combinações de layout/tema aprovadas, axe sem violações nos critérios testados, menu, URL fixa, formulário, teclado, zoom e fallback sem JavaScript aprovados.
-- Sintaxe dos três scripts aprovada. O Analytics não carrega no servidor local por definição; a coleta precisa ser confirmada no painel da Vercel após visitas ao site publicado.
-- Commit local e main consultada diretamente no GitHub: 5089eae (integração Analytics), iguais no momento da consulta. Nenhum commit local aguardando push.
-- Alterações ainda sem commit: style.css (espaçamento do contato), script.js (somente quebra de linha final), LEIA-ME.txt e este relatório.
+## Alterações desta revisão
+
+- Restaurada a imagem social usada pelos metadados, que estava ausente da pasta `assets` e retornava 404.
+- Seção de contato associada a um título visível para dar contexto a visitantes e tecnologias assistivas.
+- Removidas as dependências npm de Analytics, que não eram importadas; a integração em `analytics.js` continua carregando o script da Vercel.
+- Atualizados `LEIA-ME.txt` e este relatório para descrever a publicação atual na Vercel.
+
+## Limites desta verificação
+
+- Esta revisão conferiu o código e os principais endereços publicados por HTTP; não repetiu uma inspeção visual manual em vários tamanhos de tela.
+- Não foram executados novamente axe, Lighthouse, testes em leitores de tela, Safari, Firefox ou aparelhos físicos.
+- O formulário usa `mailto`: o visitante ainda precisa concluir o envio no próprio aplicativo de e-mail.
+- A coleta de Analytics deve ser confirmada no painel da Vercel.
+
+## Histórico de testes anteriores — outubro de 2026
+
+Relatórios anteriores registraram verificações de navegação, tema, menu móvel, teclado, zoom de 200%, movimento reduzido, imagens, PDF e formulário, incluindo combinações de larguras e temas e auditoria axe sem violações nos critérios testados. Esses resultados são históricos e não substituem a verificação da versão atual em navegadores e dispositivos reais.
