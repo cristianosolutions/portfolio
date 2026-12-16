@@ -5,6 +5,7 @@ const CONTACT_EMAIL = "cristianosolutions@gmail.com";
 // Arquivo original do currículo disponível para download.
 const RESUME_URL = "assets/cristiano-magno.pdf";
 const MOBILE_MENU_QUERY = "(max-width: 640px)";
+const translate = (key) => window.portfolioI18n?.t(key) || key;
 
 function updateFooterYear() {
   const year = document.getElementById("ano");
@@ -19,7 +20,7 @@ function initializeNavigation() {
   const mobileViewport = window.matchMedia(MOBILE_MENU_QUERY);
   const setMenuOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    toggle.setAttribute("aria-label", translate(open ? "menu.close" : "menu.open"));
     menu.hidden = mobileViewport.matches && !open;
   };
   const synchronizeViewport = () => {
@@ -47,6 +48,10 @@ function initializeNavigation() {
         !toggle.contains(event.target) && !menu.contains(event.target)) setMenuOpen(false);
   });
   mobileViewport.addEventListener("change", synchronizeViewport);
+  window.addEventListener("portfolio:languagechange", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-label", translate(isOpen ? "menu.close" : "menu.open"));
+  });
   synchronizeViewport();
 }
 
@@ -60,12 +65,12 @@ function initializeContactForm() {
   const configured = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT_EMAIL);
   submit.disabled = !configured;
   if (configured) {
-    emailLink.textContent = "Ou escreva para: " + CONTACT_EMAIL;
+    const emailPrefix = emailLink.querySelector('[data-i18n="contact.emailLink"]');
+    if (emailPrefix) emailPrefix.textContent = translate("contact.emailLink");
     emailLink.href = "mailto:" + CONTACT_EMAIL;
     emailLink.hidden = false;
   } else {
-    status.textContent =
-      "Contato ainda não disponível. O endereço do responsável será adicionado em breve.";
+    status.textContent = translate("contact.unavailable");
   }
 
   form.addEventListener("submit", (event) => {
@@ -76,18 +81,17 @@ function initializeContactForm() {
     const email = String(data.get("email") || "").trim();
     const message = String(data.get("mensagem") || "").trim();
     if (!name || message.length < 10) {
-      status.textContent =
-        "Informe seu nome e uma mensagem com pelo menos 10 caracteres sem contar espaços nas extremidades.";
+      status.textContent = translate("contact.invalid");
       return;
     }
-    const subject = encodeURIComponent("Contato pelo portfólio — " + name);
+    const subject = encodeURIComponent(translate("contact.mailSubject") + name);
     const body = encodeURIComponent(
-      "Nome: " + name + "\nE-mail: " + email + "\n\n" + message,
+      translate("contact.mailName") + ": " + name + "\n" +
+      translate("contact.mailEmail") + ": " + email + "\n\n" + message,
     );
     window.location.href =
       "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
-    status.textContent =
-      "A abertura do seu aplicativo de e-mail foi solicitada. Confirme o envio por lá. Se ele não abrir, use o link de e-mail abaixo. Sua mensagem foi mantida neste formulário.";
+    status.textContent = translate("contact.mailtoOpened");
   });
 }
 

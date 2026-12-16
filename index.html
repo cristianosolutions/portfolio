@@ -7,9 +7,10 @@
     <meta
       content="Cristiano Magno: graduado em ADS pela UNIFOR, com atuação em suporte técnico, infraestrutura de TI e desenvolvimento. Conheça meus projetos e currículo."
       name="description"
+      data-i18n-content="meta.description"
     />
     <meta content="#182329" name="theme-color" />
-    <title>Cristiano Magno | Portfólio</title>
+    <title data-i18n="meta.title">Cristiano Magno | Portfólio</title>
     <link href="https://cristianomagno.vercel.app/" rel="canonical" />
     <script type="application/ld+json">
       {
@@ -41,12 +42,13 @@
       }
     </script>
     <meta content="website" property="og:type" />
-    <meta content="pt_BR" property="og:locale" />
+    <meta content="pt_BR" data-i18n-content="meta.locale" property="og:locale" />
     <meta content="Cristiano Magno" property="og:site_name" />
-    <meta content="Cristiano Magno | Portfólio" property="og:title" />
+    <meta content="Cristiano Magno | Portfólio" property="og:title" data-i18n-content="meta.title" />
     <meta
       content="Cristiano Magno: graduado em ADS pela UNIFOR, com atuação em suporte técnico, infraestrutura de TI e desenvolvimento. Conheça meus projetos e currículo."
       property="og:description"
+      data-i18n-content="meta.description"
     />
     <meta content="https://cristianomagno.vercel.app/" property="og:url" />
     <meta
@@ -58,12 +60,14 @@
     <meta
       content="Cristiano Magno — suporte técnico, infraestrutura de TI e desenvolvimento"
       property="og:image:alt"
+      data-i18n-content="meta.imageAlt"
     />
     <meta content="summary_large_image" name="twitter:card" />
-    <meta content="Cristiano Magno | Portfólio" name="twitter:title" />
+    <meta content="Cristiano Magno | Portfólio" name="twitter:title" data-i18n-content="meta.title" />
     <meta
       content="Cristiano Magno: graduado em ADS pela UNIFOR, com atuação em suporte técnico, infraestrutura de TI e desenvolvimento. Conheça meus projetos e currículo."
       name="twitter:description"
+      data-i18n-content="meta.description"
     />
     <meta
       content="https://cristianomagno.vercel.app/assets/compartilhamento.jpg"
@@ -72,13 +76,14 @@
     <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
     <script src="theme.js"></script>
     <link href="style.css" rel="stylesheet" />
+    <script defer src="i18n.js"></script>
     <script defer="" src="script.js"></script>
     <script defer src="analytics.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" data-i18n="a11y.skip" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header">
-      <nav aria-label="Navegação principal" class="nav container">
+      <nav aria-label="Navegação principal" class="nav container" data-i18n-aria-label="nav.label">
         <button
           aria-controls="menu-principal"
           aria-expanded="false"
@@ -92,50 +97,84 @@
           ></span>
         </button>
         <ul class="nav-links" id="menu-principal">
-          <li><a href="#inicio">Início</a></li>
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#inicio" data-i18n="nav.home">Início</a></li>
+          <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+          <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
           <li>
             <a href="#contato"
-              >Vamos conversar <span aria-hidden="true">↗</span></a
+              ><span data-i18n="nav.contact">Vamos conversar</span> <span aria-hidden="true">↗</span></a
             >
           </li>
         </ul>
-        <button
-          aria-label="Ativar tema claro"
-          class="theme-toggle"
-          hidden=""
-          id="theme-toggle"
-          title="Ativar tema claro"
-          type="button"
-        >
-          <svg
-            aria-hidden="true"
-            class="theme-sun"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-width="1.8"
-            viewbox="0 0 24 24"
+        <div class="nav-actions">
+          <div
+            aria-label="Idioma da página"
+            class="language-switcher"
+            data-i18n-aria-label="language.label"
+            hidden=""
+            role="group"
           >
-            <circle cx="12" cy="12" r="4"></circle>
-            <path
-              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
-            ></path>
-          </svg>
-          <svg
-            aria-hidden="true"
-            class="theme-moon"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.8"
-            viewbox="0 0 24 24"
+            <button
+              aria-label="Português do Brasil"
+              aria-pressed="true"
+              class="language-button"
+              data-language="pt-BR"
+              type="button"
+              title="Português do Brasil"
+            ><span aria-hidden="true">🇧🇷</span></button>
+            <button
+              aria-label="English"
+              aria-pressed="false"
+              class="language-button"
+              data-language="en"
+              type="button"
+              title="English"
+            ><span aria-hidden="true">🇺🇸</span></button>
+            <button
+              aria-label="Español"
+              aria-pressed="false"
+              class="language-button"
+              data-language="es"
+              type="button"
+              title="Español"
+            ><span aria-hidden="true">🇪🇸</span></button>
+          </div>
+          <button
+            aria-label="Ativar tema claro"
+            class="theme-toggle"
+            hidden=""
+            id="theme-toggle"
+            title="Ativar tema claro"
+            type="button"
           >
-            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
-          </svg>
-        </button>
+            <svg
+              aria-hidden="true"
+              class="theme-sun"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.8"
+              viewbox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              ></path>
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="theme-moon"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewbox="0 0 24 24"
+            >
+              <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+            </svg>
+          </button>
+        </div>
       </nav>
     </header>
     <main id="conteudo" tabindex="-1">
@@ -143,10 +182,10 @@
         <div class="container hero-inner">
           <div class="hero-text">
             <h1 id="titulo-inicio">
-              Olá, eu sou<br /><span>Cristiano Magno.</span>
+              <span class="hero-greeting" data-i18n="hero.greeting">Olá, eu sou</span><br /><span>Cristiano Magno.</span>
             </h1>
-            <p class="hero-role">SUPORTE TÉCNICO . INFRAESTRUTURA DE TI . DESENVOLVIMENTO</p>
-            <p class="hero-desc">
+            <p class="hero-role" data-i18n="hero.role">SUPORTE TÉCNICO . INFRAESTRUTURA DE TI . DESENVOLVIMENTO</p>
+            <p class="hero-desc" data-i18n="hero.description">
               Atuo na área de Tecnologia da Informação, com experiência em
               suporte técnico e infraestrutura de TI, aliando conhecimentos em
               desenvolvimento de software para criar soluções eficientes e
@@ -154,10 +193,10 @@
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#projetos"
-                >Explorar projetos <span aria-hidden="true">↗</span></a
+                ><span data-i18n="hero.projectsButton">Explorar projetos</span> <span aria-hidden="true">↗</span></a
               >
               <a class="btn btn-outline" href="#curriculo"
-                >Conhecer meu currículo ↓</a
+                ><span data-i18n="hero.resumeButton">Conhecer meu currículo</span> ↓</a
               >
             </div>
           </div>
@@ -165,6 +204,7 @@
             <div class="portrait-frame">
               <img
                 alt="Cristiano Magno em sua formatura, vestindo beca e segurando o diploma"
+                data-i18n-alt="hero.portraitAlt"
                 fetchpriority="high"
                 height="1200"
                 sizes="(max-width: 640px) 290px, (max-width: 960px) 40vw, 440px"
@@ -182,42 +222,42 @@
       <section aria-labelledby="titulo-sobre" class="section" id="sobre">
         <div class="container about-grid">
           <div>
-            <p class="eyebrow">01 / Minha trajetória</p>
-            <h2 id="titulo-sobre">Um pouco<br />sobre mim.</h2>
+            <p class="eyebrow" data-i18n="about.eyebrow">01 / Minha trajetória</p>
+            <h2 data-i18n-html="about.title" id="titulo-sobre">Um pouco<br />sobre mim.</h2>
           </div>
           <div class="about-content">
-            <p class="lead">
+            <p class="lead" data-i18n="about.lead">
               Sou graduado em Análise e Desenvolvimento de Sistemas pela
               Universidade de Fortaleza (UNIFOR).
             </p>
-            <p>
+            <p data-i18n="about.intro">
               Tenho experiência em suporte técnico, infraestrutura de TI e
               desenvolvimento. Minha trajetória na área de tecnologia começou em
               2010, atuando no atendimento a usuários, na instalação e
               manutenção de computadores e notebooks e na administração de
               ambientes de TI.
             </p>
-            <h3>Infraestrutura e suporte</h3>
-            <p>
+            <h3 data-i18n="about.supportHeading">Infraestrutura e suporte</h3>
+            <p data-i18n="about.support">
               Na área de infraestrutura, trabalho com redes de computadores,
               cabeamento estruturado, equipamentos UniFi, firewall pfSense,
               GLPI, Zabbix e sistemas de CFTV. Também tenho experiência com
               suporte a softwares, impressoras, automação de PDV e ERP
               Consinco/TOTVS.
             </p>
-            <h3>Desenvolvimento e aprendizado</h3>
-            <p>
+            <h3 data-i18n="about.developmentHeading">Desenvolvimento e aprendizado</h3>
+            <p data-i18n="about.development">
               Complemento essa experiência com formação em desenvolvimento Full
               Stack, além da construção de projetos com HTML, CSS, JavaScript,
               React, Node.js, APIs, Git/GitHub e banco de dados. Valorizo a
               ética, o trabalho em equipe, a organização e o aprendizado
               contínuo para resolver problemas e construir soluções úteis.
             </p>
-            <h3>Áreas de atuação</h3>
+            <h3 data-i18n="about.areasHeading">Áreas de atuação</h3>
             <ul class="skill-list">
-              <li>Suporte técnico</li>
-              <li>Infraestrutura de TI</li>
-              <li>Desenvolvimento</li>
+              <li data-i18n="areas.support">Suporte técnico</li>
+              <li data-i18n="areas.infrastructure">Infraestrutura de TI</li>
+              <li data-i18n="areas.development">Desenvolvimento</li>
             </ul>
           </div>
         </div>
@@ -230,11 +270,11 @@
         <div class="container">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">02 / Projetos</p>
-              <h2 id="titulo-projetos">Projetos em destaque.</h2>
+              <p class="eyebrow" data-i18n="projects.eyebrow">02 / Projetos</p>
+              <h2 data-i18n="projects.title" id="titulo-projetos">Projetos em destaque.</h2>
             </div>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-i18n="projects.intro">
             Soluções que desenvolvi e compartilho no GitHub, apresentadas com
             seu contexto, funcionalidades e tecnologias.
           </p>
@@ -242,6 +282,7 @@
             <article class="project-card github-card">
               <a
                 aria-label="Ampliar imagem de Control Finance (abre em nova aba)"
+                data-i18n-aria-label="projects.control.imageLabel"
                 class="project-screenshot"
                 href="assets/projeto-controle-financeiro.webp"
                 rel="noopener noreferrer"
@@ -249,6 +290,7 @@
               >
                 <img
                   alt="Dashboard do Control Finance com saldo, receitas, despesas e gráfico de evolução financeira"
+                  data-i18n-alt="projects.control.imageAlt"
                   decoding="async"
                   loading="lazy"
                   sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 960px) 45vw, 360px"
@@ -262,24 +304,25 @@
               <div class="project-body">
                 <h3>Control Finance</h3>
                 <dl class="project-context">
-                  <dt>O problema</dt>
-                  <dd>Centralizar o acompanhamento das finanças pessoais.</dd>
-                  <dt>A solução</dt>
-                  <dd>
+                  <dt data-i18n="projects.problem">O problema</dt>
+                  <dd data-i18n="projects.control.problem">Centralizar o acompanhamento das finanças pessoais.</dd>
+                  <dt data-i18n="projects.solution">A solução</dt>
+                  <dd data-i18n="projects.control.solution">
                     Registro de receitas e despesas, painel mensal e relatórios,
                     com API e persistência de dados.
                   </dd>
                 </dl>
-                <p class="project-highlights">
+                <p class="project-highlights" data-i18n="projects.control.highlights">
                   Destaques técnicos: interface React/TypeScript, API
                   Node.js/Express, modelagem de dados com Prisma e PostgreSQL e
                   testes com Vitest.
                 </p>
-                <p class="small-label technology-label">
+                <p class="small-label technology-label" data-i18n="projects.technologies">
                   Tecnologias utilizadas
                 </p>
                 <ul
                   aria-label="Tecnologias utilizadas em Control Finance"
+                  data-i18n-aria-label="projects.control.technologyLabel"
                   class="project-tags"
                 >
                   <li>React</li>
@@ -293,17 +336,19 @@
                 </ul>
                 <a
                   aria-label="Ver Control Finance no GitHub (abre em nova aba)"
+                  data-i18n-aria-label="projects.control.githubLabel"
                   class="github-project-link"
                   href="https://github.com/cristianosolutions/controle-financeiro"
                   rel="noopener noreferrer"
                   target="_blank"
-                  >Ver no GitHub <span aria-hidden="true">↗</span></a
+                  ><span data-i18n="projects.github">Ver no GitHub</span> <span aria-hidden="true">↗</span></a
                 >
               </div>
             </article>
             <article class="project-card github-card">
               <a
                 aria-label="Ampliar imagem de NFC-e Monitor (abre em nova aba)"
+                data-i18n-aria-label="projects.nfce.imageLabel"
                 class="project-screenshot"
                 href="assets/projeto-nfce-monitor.webp"
                 rel="noopener noreferrer"
@@ -311,6 +356,7 @@
               >
                 <img
                   alt="Interface do NFC-e Monitor com análise de XMLs, consulta à SEFAZ e indicadores de situação fiscal"
+                  data-i18n-alt="projects.nfce.imageAlt"
                   decoding="async"
                   loading="lazy"
                   sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 960px) 45vw, 360px"
@@ -324,26 +370,27 @@
               <div class="project-body">
                 <h3>NFC-e Monitor</h3>
                 <dl class="project-context">
-                  <dt>O problema</dt>
-                  <dd>
+                  <dt data-i18n="projects.problem">O problema</dt>
+                  <dd data-i18n="projects.nfce.problem">
                     Conferir arquivos XML e verificar a situação fiscal das
                     NFC-e.
                   </dd>
-                  <dt>A solução</dt>
-                  <dd>
+                  <dt data-i18n="projects.solution">A solução</dt>
+                  <dd data-i18n="projects.nfce.solution">
                     Leitura em lote, consulta à SEFAZ/SVRS com certificado A1,
                     filtros e exportação para Excel.
                   </dd>
                 </dl>
-                <p class="project-highlights">
+                <p class="project-highlights" data-i18n="projects.nfce.highlights">
                   Destaques técnicos: processamento de XMLs, consulta fiscal à
                   SEFAZ/SVRS com certificado digital A1 e geração de planilhas.
                 </p>
-                <p class="small-label technology-label">
+                <p class="small-label technology-label" data-i18n="projects.technologies">
                   Tecnologias utilizadas
                 </p>
                 <ul
                   aria-label="Tecnologias utilizadas em NFC-e Monitor"
+                  data-i18n-aria-label="projects.nfce.technologyLabel"
                   class="project-tags"
                 >
                   <li>Python</li>
@@ -356,17 +403,19 @@
                 </ul>
                 <a
                   aria-label="Ver NFC-e Monitor no GitHub (abre em nova aba)"
+                  data-i18n-aria-label="projects.nfce.githubLabel"
                   class="github-project-link"
                   href="https://github.com/cristianosolutions/nfce-monitor"
                   rel="noopener noreferrer"
                   target="_blank"
-                  >Ver no GitHub <span aria-hidden="true">↗</span></a
+                  ><span data-i18n="projects.github">Ver no GitHub</span> <span aria-hidden="true">↗</span></a
                 >
               </div>
             </article>
             <article class="project-card github-card">
               <a
                 aria-label="Ampliar imagem de PDV Layout Studio (abre em nova aba)"
+                data-i18n-aria-label="projects.pdv.imageLabel"
                 class="project-screenshot"
                 href="assets/projeto-pdv-layout.webp"
                 rel="noopener noreferrer"
@@ -374,6 +423,7 @@
               >
                 <img
                   alt="PDV Layout Studio com editor visual, modelo de supermercado, camadas e painel de propriedades"
+                  data-i18n-alt="projects.pdv.imageAlt"
                   decoding="async"
                   loading="lazy"
                   sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 960px) 45vw, 360px"
@@ -387,25 +437,26 @@
               <div class="project-body">
                 <h3>PDV Layout Studio</h3>
                 <dl class="project-context">
-                  <dt>O problema</dt>
-                  <dd>
+                  <dt data-i18n="projects.problem">O problema</dt>
+                  <dd data-i18n="projects.pdv.problem">
                     Facilitar a criação visual de telas para pontos de venda.
                   </dd>
-                  <dt>A solução</dt>
-                  <dd>
+                  <dt data-i18n="projects.solution">A solução</dt>
+                  <dd data-i18n="projects.pdv.solution">
                     Edição de elementos no canvas, organização por camadas,
                     projetos JSON e exportação em PNG.
                   </dd>
                 </dl>
-                <p class="project-highlights">
+                <p class="project-highlights" data-i18n="projects.pdv.highlights">
                   Destaques técnicos: editor visual com React e Konva,
                   manipulação de objetos em canvas e exportação de layouts.
                 </p>
-                <p class="small-label technology-label">
+                <p class="small-label technology-label" data-i18n="projects.technologies">
                   Tecnologias utilizadas
                 </p>
                 <ul
                   aria-label="Tecnologias utilizadas em PDV Layout Studio"
+                  data-i18n-aria-label="projects.pdv.technologyLabel"
                   class="project-tags"
                 >
                   <li>React</li>
@@ -418,11 +469,12 @@
                 </ul>
                 <a
                   aria-label="Ver PDV Layout Studio no GitHub (abre em nova aba)"
+                  data-i18n-aria-label="projects.pdv.githubLabel"
                   class="github-project-link"
                   href="https://github.com/cristianosolutions/pdv-layout"
                   rel="noopener noreferrer"
                   target="_blank"
-                  >Ver no GitHub <span aria-hidden="true">↗</span></a
+                  ><span data-i18n="projects.github">Ver no GitHub</span> <span aria-hidden="true">↗</span></a
                 >
               </div>
             </article>
@@ -436,11 +488,11 @@
       >
         <div class="container experience-grid">
           <div>
-            <p class="eyebrow">03 / Experiência</p>
-            <h2 id="titulo-experiencia">
+            <p class="eyebrow" data-i18n="experience.eyebrow">03 / Experiência</p>
+            <h2 data-i18n-html="experience.title" id="titulo-experiencia">
               Tecnologia na prática,<br />todos os dias.
             </h2>
-            <p class="experience-intro">
+            <p class="experience-intro" data-i18n="experience.intro">
               Atuação em suporte e infraestrutura de TI, aliada ao
               desenvolvimento de soluções para problemas reais.
             </p>
@@ -449,8 +501,8 @@
             <article>
               <span class="experience-index">01</span>
               <div>
-                <h3>Suporte técnico e atendimento</h3>
-                <p>
+                <h3 data-i18n="experience.supportTitle">Suporte técnico e atendimento</h3>
+                <p data-i18n="experience.support">
                   Diagnóstico de problemas, manutenção de computadores e
                   notebooks, configuração de sistemas, impressoras e suporte aos
                   usuários.
@@ -460,8 +512,8 @@
             <article>
               <span class="experience-index">02</span>
               <div>
-                <h3>Infraestrutura e operações</h3>
-                <p>
+                <h3 data-i18n="experience.infrastructureTitle">Infraestrutura e operações</h3>
+                <p data-i18n="experience.infrastructure">
                   Redes, cabeamento estruturado, equipamentos UniFi, pfSense,
                   CFTV e suporte a ambientes de automação de PDV e ERP.
                 </p>
@@ -470,8 +522,8 @@
             <article>
               <span class="experience-index">03</span>
               <div>
-                <h3>Desenvolvimento de soluções</h3>
-                <p>
+                <h3 data-i18n="experience.developmentTitle">Desenvolvimento de soluções</h3>
+                <p data-i18n="experience.development">
                   Projetos web e ferramentas para automação e organização de
                   informações, com foco em aplicações úteis e manutenção do
                   código.
@@ -488,11 +540,11 @@
       >
         <div class="container resume-grid">
           <div>
-            <p class="eyebrow">04 / Currículo</p>
-            <h2 id="titulo-curriculo">
+            <p class="eyebrow" data-i18n="resume.eyebrow">04 / Currículo</p>
+            <h2 data-i18n-html="resume.title" id="titulo-curriculo">
               Minha trajetória,<br />em perspectiva.
             </h2>
-            <p class="resume-intro">
+            <p class="resume-intro" data-i18n="resume.intro">
               Conheça minhas frentes de atuação e baixe meu currículo em PDF.
             </p>
             <a
@@ -500,19 +552,19 @@
               download="Curriculo-Cristiano-Magno.pdf"
               href="assets/cristiano-magno.pdf"
               id="resume-download"
-              >Baixar currículo em PDF <span aria-hidden="true">↓</span></a
+              ><span data-i18n="resume.download">Baixar currículo em PDF</span> <span aria-hidden="true">↓</span></a
             >
             <p class="resume-pending" hidden="" id="resume-pending">
-              Currículo em atualização
+              <span data-i18n="resume.pending">Currículo em atualização</span>
             </p>
           </div>
           <div class="resume-list">
             <article>
               <span class="resume-number">01</span>
               <div>
-                <p class="small-label">Atuação</p>
-                <h3>Suporte técnico</h3>
-                <p>
+                <p class="small-label" data-i18n="resume.area">Atuação</p>
+                <h3 data-i18n="areas.support">Suporte técnico</h3>
+                <p data-i18n="resume.support">
                   Atendimento, diagnóstico de problemas e orientação a usuários.
                 </p>
               </div>
@@ -520,9 +572,9 @@
             <article>
               <span class="resume-number">02</span>
               <div>
-                <p class="small-label">Atuação</p>
-                <h3>Infraestrutura de TI</h3>
-                <p>
+                <p class="small-label" data-i18n="resume.area">Atuação</p>
+                <h3 data-i18n="areas.infrastructure">Infraestrutura de TI</h3>
+                <p data-i18n="resume.infrastructure">
                   Uma visão integrada de ambientes, equipamentos e serviços.
                 </p>
               </div>
@@ -530,9 +582,9 @@
             <article>
               <span class="resume-number">03</span>
               <div>
-                <p class="small-label">Atuação</p>
-                <h3>Desenvolvimento</h3>
-                <p>Construção de soluções e automação de tarefas com código.</p>
+                <p class="small-label" data-i18n="resume.area">Atuação</p>
+                <h3 data-i18n="areas.development">Desenvolvimento</h3>
+                <p data-i18n="resume.development">Construção de soluções e automação de tarefas com código.</p>
               </div>
             </article>
           </div>
@@ -544,36 +596,39 @@
         id="contato"
       >
         <div class="container contact-grid">
-          <h2 class="contact-title" id="titulo-contato">Vamos conversar.</h2>
+          <h2 class="contact-title" data-i18n="contact.title" id="titulo-contato">Vamos conversar.</h2>
           <!-- Configure seu endereço em CONTACT_EMAIL, no script.js. -->
-          <form aria-label="Contato" class="contact-form" id="contact-form">
-            <p class="form-note" id="form-help">
+          <form aria-label="Contato" class="contact-form" data-i18n-aria-label="contact.formLabel" id="contact-form">
+            <p class="form-note" data-i18n="contact.note" id="form-help">
               Este formulário prepara um e-mail no seu aplicativo. O envio deve
               ser confirmado por você nesse aplicativo.
             </p>
-            <label for="nome">Nome</label
+            <label data-i18n="contact.name" for="nome">Nome</label
             ><input
               autocomplete="name"
               id="nome"
+              data-i18n-placeholder="contact.namePlaceholder"
               maxlength="100"
               name="nome"
               placeholder="Como posso chamar você?"
               required=""
               type="text"
             />
-            <label for="email">E-mail</label
+            <label data-i18n="contact.emailLabel" for="email">E-mail</label
             ><input
               autocomplete="email"
               id="email"
+              data-i18n-placeholder="contact.emailPlaceholder"
               maxlength="254"
               name="email"
               placeholder="voce@exemplo.com"
               required=""
               type="email"
             />
-            <label for="mensagem">Mensagem</label
+            <label data-i18n="contact.messageLabel" for="mensagem">Mensagem</label
             ><textarea
               id="mensagem"
+              data-i18n-placeholder="contact.messagePlaceholder"
               maxlength="3000"
               minlength="10"
               name="mensagem"
@@ -587,7 +642,7 @@
               disabled=""
               type="submit"
             >
-              Preparar e-mail <span aria-hidden="true">↗</span>
+              <span data-i18n="contact.prepare">Preparar e-mail</span> <span aria-hidden="true">↗</span>
             </button>
             <p
               aria-live="polite"
@@ -599,10 +654,11 @@
               class="text-link"
               href="mailto:cristianosolutions@gmail.com"
               id="contact-email"
-              >Ou escreva para: cristianosolutions@gmail.com</a
+              ><span data-i18n="contact.emailLink">Ou escreva para:</span>
+              cristianosolutions@gmail.com</a
             >
             <noscript>
-              <p>Ative o JavaScript para usar o formulário de contato.</p>
+              <p data-i18n="contact.noScript">Ative o JavaScript para usar o formulário de contato.</p>
             </noscript>
           </form>
         </div>
@@ -611,9 +667,10 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>© <span id="ano">2026</span> Cristiano Magno.</p>
-        <nav aria-label="Redes sociais" class="footer-social">
+        <nav aria-label="Redes sociais" class="footer-social" data-i18n-aria-label="footer.socialLabel">
           <a
             aria-label="GitHub de Cristiano Magno (abre em nova aba)"
+            data-i18n-aria-label="footer.githubLabel"
             href="https://github.com/cristianosolutions"
             rel="noopener noreferrer"
             target="_blank"
@@ -630,6 +687,7 @@
           ></a>
           <a
             aria-label="LinkedIn de Cristiano Magno (abre em nova aba)"
+            data-i18n-aria-label="footer.linkedinLabel"
             href="https://www.linkedin.com/in/cristianosolutions"
             rel="noopener noreferrer"
             target="_blank"
@@ -646,6 +704,7 @@
           ></a>
           <a
             aria-label="Conversar com Cristiano Magno no WhatsApp (abre em nova aba)"
+            data-i18n-aria-label="footer.whatsappLabel"
             href="https://wa.me/5585996805634"
             rel="noopener noreferrer"
             target="_blank"
@@ -661,7 +720,7 @@
               ></path></svg
           ></a>
         </nav>
-        <a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
+        <a href="#inicio"><span data-i18n="footer.backToTop">Voltar ao início</span> <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
   </body>

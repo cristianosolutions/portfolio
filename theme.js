@@ -15,7 +15,9 @@
     if (meta) meta.content = value === "light" ? "#faf8f5" : "#182329";
     const button = document.getElementById("theme-toggle");
     if (button) {
-      const label = value === "light" ? "Ativar tema escuro" : "Ativar tema claro";
+      const labelKey = value === "light" ? "theme.dark" : "theme.light";
+      const fallback = value === "light" ? "Ativar tema escuro" : "Ativar tema claro";
+      const label = window.portfolioI18n?.t(labelKey) || fallback;
       button.setAttribute("aria-label", label);
       button.title = label;
       button.hidden = false;
@@ -23,6 +25,9 @@
   }
 
   applyTheme(theme);
+  window.addEventListener("portfolio:languagechange", () => {
+    applyTheme(root.dataset.theme || theme);
+  });
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme(theme);
     document.getElementById("theme-toggle")?.addEventListener("click", () => {

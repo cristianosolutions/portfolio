@@ -9,6 +9,7 @@
 **Acesse o portfólio:** [cristianomagno.vercel.app](https://cristianomagno.vercel.app/)
 
 Site pessoal com apresentação, trajetória, projetos, currículo e informações de contato.
+Disponível em português do Brasil (padrão), inglês e espanhol.
 
 ## Tecnologias
 

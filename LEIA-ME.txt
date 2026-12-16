@@ -8,6 +8,7 @@ ARQUIVOS PRINCIPAIS
 index.html: conteúdo, metadados, acessibilidade e dados estruturados.
 style.css: temas, componentes e layout responsivo.
 script.js: navegação, formulário de contato e download do currículo.
+i18n.js: português do Brasil (padrão), inglês e espanhol.
 theme.js: preferência de tema claro/escuro.
 analytics.js: integração do Vercel Web Analytics.
 README.md: apresentação do projeto e prévia para o GitHub.
